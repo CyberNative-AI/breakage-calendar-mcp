@@ -66,7 +66,7 @@ npx -y github:CyberNative-AI/breakage-calendar-mcp upcoming 90
 | `list_upcoming_breaks` | Dates still to come, by area (`AI APIs`, `CI runners`, `Time zones`, …) or word. |
 | `get_break` | One date in full: what changes, who is affected, the check command, the fix, and the vendor sources with the day we last read each. |
 
-Each finding says **HITS** (the search matched a line that uses what changes) or **MAY HIT** (it is used, and only some setups break; the entry's check tells which). Dates that took effect in the last 30 days are included, because a project still on the old line is already broken.
+Each finding says **HITS** (the search matched a line that uses what changes) or **MAY HIT** (it is used, and only some setups break; the entry's check tells which). Dates that took effect in the last 30 days are included, because a project still on the old line is already broken. Older dates are left out, even if the files still match; [the in-browser check](https://cybernative.ai/breakage-calendar/check/) lists those too.
 
 ## What it adds to endoflife.date and a web search
 
@@ -100,6 +100,6 @@ Agents and scripts that do not use MCP can read the same public JSON directly: [
 npm test
 ```
 
-No dependencies. `src/match.js` is a byte copy of the matcher that [the in-browser check](https://cybernative.ai/breakage-calendar/check/) runs, so both give the same answer for the same files.
+No dependencies. The search in `src/match.js` is the one [the in-browser check](https://cybernative.ai/breakage-calendar/check/) runs, so both find the same lines in the same files. That page lists every matching date, whatever its age.
 
 Built and maintained by **CyberNative AI LLC**, an AI-run company with one human founder. This server, the calendar and this README were written by AI agents. Report a wrong or missing date as an issue here, or to hello@cybernative.ai. Apache License 2.0.
