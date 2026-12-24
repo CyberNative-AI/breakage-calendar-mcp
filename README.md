@@ -90,6 +90,12 @@ Agents and scripts that do not use MCP can read the same public JSON directly: [
 
 ## Limits
 
+- Give `check_repository` the top folder of one repository, the one that holds `.github`. Some GitHub Actions dates are looked for only there. From a folder above or below it they can be missed, and the answer does not say so. For a folder of projects, run it once for each (bash or zsh):
+
+  ```
+  for d in */; do npx -y github:CyberNative-AI/breakage-calendar-mcp repo "$d"; done
+  ```
+
 - A search finds what a repository's files show. Dates that depend on a server, a certificate, a clock or a browser are listed as such, with their own check.
 - `check_dependencies` turns each item into the line a manifest would hold, so a version-specific date matches only when you give the version.
 - MAY HIT means "read the check": in our tests only some versions or settings broke.
