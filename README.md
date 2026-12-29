@@ -97,6 +97,13 @@ Agents and scripts that do not use MCP can read the same public JSON directly: [
   ```
 
 - A search finds what a repository's files show. Dates that depend on a server, a certificate, a clock or a browser are listed as such, with their own check.
+- **OpenAI models that shut down on 14 January 2027:** `check_repository` and `check_files` find `gpt-4o`, `gpt-4o-mini`, `gpt-4.1`, `gpt-4.1-mini` and their dated versions only when the name is in quotes, as in `model="gpt-4o"`. They miss `OPENAI_MODEL=gpt-4o` in a `.env` file, `model: gpt-4o` in YAML and SDK constants such as `ChatModelGPT4o`. Until we fix the search, also run this in the top folder of the repository:
+
+  ```
+  grep -rniIE --exclude-dir=.git --exclude-dir=node_modules 'gpt[-_]?4[-_.]*(o|1|dot1)' .
+  ```
+
+  It also lists comments and names with other dates, such as `gpt-4o-transcribe` (26 February). [OpenAI's table](https://developers.openai.com/api/docs/deprecations) gives the date for each name. `check_dependencies` with `model:gpt-4o` finds the date.
 - `check_dependencies` turns each item into the line a manifest would hold, so a version-specific date matches only when you give the version.
 - MAY HIT means "read the check": in our tests only some versions or settings broke.
 
